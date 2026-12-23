@@ -14,8 +14,8 @@ The contract in `contracts/NFT.sol`:
 
 ## Build and test configuration
 - `package.json` provides `npm run compile` (Truffle compile).
-- Truffle 5.7.8 is declared as a development dependency; the manifest also includes Ganache CLI.
-- The `npm test` script is a placeholder that prints “Error: no test specified” and exits with failure.
+- Truffle 5.11.5 and Ganache 7.9.2 are pinned development dependencies.
+- The `npm test` script runs the existing suite on an in-process Ganache chain.
 - A Truffle test file exists at `test/NFT.test.js`; it checks the name/symbol, mint and token URI, balance, transfer, and owner pause/unpause behavior. These tests have not been run as part of this documentation review.
 - `truffle-config.js` configures a local development endpoint at `127.0.0.1:8545`. External wallet-provider/Infura examples are commented out and are not active deployment configuration.
 

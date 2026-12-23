@@ -46,6 +46,8 @@
 
 // const HDWalletProvider = require('@truffle/hdwallet-provider');
 
+let localTestProvider;
+
 module.exports = {
   /**
    * Networks define how you connect to your ethereum client and let you set the
@@ -58,6 +60,10 @@ module.exports = {
    */
 
   networks: {
+    test: {
+      provider: () => localTestProvider ||= require('ganache').provider({ logging: { quiet: true } }),
+      network_id: '*',
+    },
     // Useful for testing. The `development` name is special - truffle uses it by default
     // if it's defined here and no other network is specified at the command line.
     // You should run a client (like ganache, geth, or parity) in a separate terminal
@@ -101,7 +107,7 @@ module.exports = {
   // Set default mocha options here, use special reporters, etc.
   mocha: {
     // timeout: 100000
-    reporter: 'eth-gas-reporter',
+    reporter: 'spec',
     reporterOptions : {
 
     } // See options below
@@ -110,15 +116,11 @@ module.exports = {
   // Configure your compilers
   compilers: {
     solc: {
-      version: "0.8.9" // Fetch exact version from solc-bin (default: truffle's version)
-      // docker: true,        // Use "0.5.1" you've installed locally with docker (default: false)
-      // settings: {          // See the solidity docs for advice about optimization and evmVersion
-      //  optimizer: {
-      //    enabled: false,
-      //    runs: 200
-      //  },
-      //  evmVersion: "byzantium"
-      // }
+      version: require.resolve("solc/soljson.js"), // Pin compiler via package-lock.json
+      settings: {
+        // Keep the updated inherited contract within the EVM deployment size limit.
+        optimizer: { enabled: true, runs: 200 },
+      },
     }
   }
 

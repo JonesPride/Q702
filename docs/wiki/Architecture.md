@@ -28,7 +28,7 @@ The package manifest defines `truffle compile` and declares Truffle 5.7.8 plus O
 - No active deployment network or contract address verified.
 - No frontend or wallet integration verified.
 - No metadata-generation or hosting pipeline verified.
-- No successful test suite verified; package test script is a failing placeholder.
+- The package test script runs the suite on a disposable in-process chain.
 - No contract audit or formal verification performed.
 
 ## Security note

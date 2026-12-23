@@ -37,7 +37,7 @@ mindmap
       n24[Mint and token URI]
       n25[Balance and transfer]
       n26[Owner pause and unpause]
-      n27[npm test is a failing placeholder]
+      n27[npm test runs the in-process contract suite]
       n28[No tracked CI workflow]
     n29[Security and release boundaries]
       n30[Review ownership and unauthorized actions]
@@ -81,7 +81,7 @@ mindmap
   - Mint and token URI
   - Balance and transfer
   - Owner pause and unpause
-  - npm test is a failing placeholder
+  - npm test runs the in-process contract suite
   - No tracked CI workflow
 - Security and release boundaries
   - Review ownership and unauthorized actions

@@ -3,7 +3,7 @@
 ## Available package commands
 The root `package.json` defines:
 - `npm run compile`: invokes `truffle compile`.
-- `npm test`: placeholder script that prints “Error: no test specified” and exits with status 1.
+- `npm test`: compiles and runs the contract suite on an in-process Ganache test chain. It does not contact a public network.
 
 ## Existing contract tests
 The repository contains `test/NFT.test.js` with five test cases:
@@ -13,7 +13,7 @@ The repository contains `test/NFT.test.js` with five test cases:
 - Transfer from the first account to a second account.
 - Owner pause and unpause behavior.
 
-The test file's existence does not prove that it currently passes. The configured development network points to `127.0.0.1:8545`; run a local Ganache CLI node and invoke `npx truffle test --network development` to execute the suite. This documentation review did not run the tests.
+Run `npm ci --ignore-scripts`, then `npm run compile` and `npm test`. Truffle uses the Solidity compiler pinned in the lockfile; no external compiler download or separately running test node is required. The optional development network still points to `127.0.0.1:8545` and is not used by the test script.
 
 ## Coverage gaps visible in the current test file
 The current tests do not explicitly cover unauthorized mint/pause calls, transfer rejection while paused, sequential mint IDs beyond the first token, burn behavior, enumeration, voting checkpoints, malformed inputs, or edge-case revert behavior. Add focused tests before treating these areas as verified.
